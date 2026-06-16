@@ -1,0 +1,31 @@
+<h1>{{ post.title }}</h1>
+
+<p>{{ post.body }}</p>
+
+<p>Published on: {{ post.publish }}</p>
+
+<p>{{ post.body|truncatewords:30 }}</p>
+
+{% with comments.count as total_comments %}
+  <h2>
+    {{ total_comments }} comment{{ total_comments|pluralize }}
+  </h2>
+{% endwith %}
+
+{% for comment in comments %}
+  <div class="comment">
+    <p class="info">
+      Comment {{ forloop.counter }} by {{ comment.name }}
+      {{ comment.created }}
+    </p>
+    {{ comment.body|linebreaks }}
+  </div>
+{% empty %}
+  <p>There are no comments.</p>
+{% endfor %}
+
+{% include "myapp/includes/comment_form.html" %}
+
+<a href="{% url 'myapp:post_share' post.id %}">Share</a>
+<br><br>
+<a href="/">Back</a>

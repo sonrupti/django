@@ -1,0 +1,27 @@
+{% load myapp_tags %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}{% endblock %}</title>
+    <link href="{% static 'css/blog.css' %}" rel="stylesheet">
+</head>
+
+<body>
+
+<div id="content">
+    {% block content %}
+    {% endblock %}
+</div>
+ <p>
+      This is my blog.
+      I've written {% total_posts %} posts so far.
+    </p>
+<div id="sidebar">
+    <h1><a href="/">My Blog</a></h1>
+    <p>This is my blog.</p>
+    
+</div>
+
+</body>
+</html>
